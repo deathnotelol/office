@@ -129,7 +129,9 @@
                                                 <td>{{ $caseList->inLetterDate }}</td>
                                                 <td class="text-justify">{{ $caseList->inLetterNumber }}</td>
                                                 <td class="text-justify">{{ $caseList->inLetterContent }}</td>
-                                                <td class="text-justify">{{ $caseList->inLetterRemark }}</td>
+                                                <td class="text-justify">
+                                                    {{ \Illuminate\Support\Str::limit($caseList->inLetterRemark, 100, '...') }}
+                                                </td>
                                                 <td>{{ $caseList->inLetterToDps }}</td>
                                                 <td>{{ $caseList->inLetterReturnDate }}</td>
                                                 <td>{{ $caseList->caseCompletedDate }}</td>

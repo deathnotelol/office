@@ -12,6 +12,7 @@
               <li><a class="has-arrow" href="javascript:void()" aria-expanded="false"><i
                           class="icon icon-app-store"></i><span class="nav-text">Office Management</span></a>
                   <ul aria-expanded="false">
+                      <li><a href="{{ route('facebook-posts.index') }}">Internet သတင်းများ</a></li>
                       <li><a href="{{ route('pages.dutyreport.index') }}">တာဝန်မှူးအစီရင်ခံစာ</a></li>
                       <li><a class="has-arrow" href="javascript:void()" aria-expanded="false">အမှုတွဲဖိုင်များ</a>
                           <ul aria-expanded="false">
