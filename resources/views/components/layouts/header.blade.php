@@ -5,6 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title> Office Management System </title>
+
+    
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('public/images/favicon.png') }}">
     <link rel="stylesheet" href="{{ asset('public/vendor/owl-carousel/css/owl.carousel.min.css') }}">
@@ -32,7 +34,7 @@
 
 
 
-    
+
     <!-- Bootstrap Bundle with Popper -->
     {{-- <script src="{{ asset('public/vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script> --}}
     <script src="{{ asset('public/js/jquery-3.6.0.min.js') }}"></script>
@@ -42,6 +44,17 @@
     {{-- elfinder  --}}
 
     {{-- <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script> --}}
+
+  <!-- ၁။ ပထမဆုံး jQuery ကို အရင်ဆုံး တင်ပါ -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- ၂။ ဒုတိယအနေဖြင့် DataTables မူလ JS ကို တင်ပါ -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!-- ၃။ တတိယအနေဖြင့် DataTables Buttons နှင့် Excel အတွက် လိုအပ်သော script များကို တင်ပါ -->
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
 
     <style>
         .notification_dropdown .dropdown-menu-right .media p {
@@ -116,7 +129,8 @@
                                     <i class="mdi mdi-magnify"></i>
                                 </span>
                                 <div>
-                                    <input id="globalSearchInput" class="form-control data-table-search" type="text" placeholder="Search...">
+                                    <input id="globalSearchInput" class="form-control data-table-search" type="text"
+                                        placeholder="Search...">
                                 </div>
                             </div>
                         </div>

@@ -1,23 +1,25 @@
 <?php
 
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\SearchController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CaseFileController;
 use App\Http\Controllers\CaseListController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\InventoryController;
-use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DutyReportController;
-use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\EmployeeBmiController;
 use App\Http\Controllers\FacebookPostController;
+use App\Http\Controllers\IncomingLetterController;
 use App\Http\Controllers\InventoryCatController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PersonnelDataController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 
 // Protected routes (Require authentication)
@@ -118,7 +120,7 @@ Route::middleware(['role:director'])->group(function () {
 
 //Department
 
-Route::middleware(['auth'])->group(function () {
+Route::group(['middleware' => ['role:super-admin|director|deputy-director|officer|staff']], function () {
     Route::get('/department', [DepartmentController::class, 'index'])->name('department.index');
     Route::get('/department/create', [DepartmentController::class, 'create'])->name('department.create');
     Route::get('/department/{id}', [DepartmentController::class, 'show'])->name('department.show');
@@ -134,7 +136,7 @@ Route::middleware(['auth'])->group(function () {
 
 //Case file 
 
-Route::middleware(['auth'])->group(function () {
+Route::group(['middleware' => ['role:super-admin|director|deputy-director|officer|staff']], function () {
     Route::get('/caseFile', [CaseFileController::class, 'index'])->name('caseFile.index');
 
     Route::get('/caseFile/create', [CaseFileController::class, 'create'])->name('caseFile.create');
@@ -152,7 +154,7 @@ Route::middleware(['auth'])->group(function () {
 
 //Case List
 
-Route::middleware(['auth'])->group(function () {
+Route::group(['middleware' => ['role:super-admin|director|deputy-director|officer|staff']], function () {
     Route::get('/caseList', [CaseListController::class, 'index'])->name('caseList.index');
 
     Route::get('/caseList/create', [CaseListController::class, 'create'])->name('caseList.create');
@@ -168,7 +170,7 @@ Route::middleware(['auth'])->group(function () {
 
 //Personal Data
 
-Route::middleware(['auth'])->group(function () {
+Route::group(['middleware' => ['role:super-admin|director|deputy-director|officer|staff']], function () {
     Route::get('/personnel', [PersonnelDataController::class, 'index'])->name('personnel.index');
 
     Route::get('/personnel/create', [PersonnelDataController::class, 'create'])->name('personnel.create');
@@ -182,7 +184,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 //Inventory
-Route::middleware(['auth'])->group(function () {
+Route::group(['middleware' => ['role:super-admin|director|deputy-director|officer|staff']], function () {
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
 
     Route::get('/inventory/create', [InventoryController::class, 'create'])->name('inventory.create');
@@ -195,7 +197,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 //InventoryCat
-Route::middleware(['auth'])->group(function () {
+Route::group(['middleware' => ['role:super-admin|director|deputy-director|officer|staff']], function () {
     Route::get('/inventoryCat', [InventoryCatController::class, 'index'])->name('inventoryCat.index');
 
     Route::get('/inventoryCat/create', [InventoryCatController::class, 'create'])->name('inventoryCat.create');
@@ -207,6 +209,21 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/inventoryCat/{id}', [InventoryCatController::class, 'destroy'])->name('inventoryCat.destroy');
 });
 
+//BMIS တိုင်းတားမှု
+
+Route::group(['middleware' => ['role:super-admin|director|deputy-director|officer|staff']], function () {
+    Route::resource('bmi', EmployeeBmiController::class);
+});
+Route::get('/office/bmi/export', [EmployeeBmiController::class, 'exportExcel'])->name('bmi.export');
+
+//ဝင်စာမှတ်ပုံတင်စာအုပ်
+// Route::resource('letters', IncomingLetterController::class);
+
+Route::group(['middleware' => ['role:super-admin|dispatch']], function () {
+
+    Route::resource('letters', IncomingLetterController::class);
+
+});
 
 
 //Search

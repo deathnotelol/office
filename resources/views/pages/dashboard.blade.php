@@ -103,6 +103,7 @@
         <!-- row -->
         <div class="container-fluid">
             <div class="row">
+                @role('super-admin|director|deputy-director|officer|staff')
                 <div class="col-lg-3 col-sm-6">
                     <a href="{{ route('pages.dutyreport.index') }}" class="card-link">
                         <div class="card" style="background-color: rgb(255, 255, 136)">
@@ -192,7 +193,7 @@
                 </div>
 
                 <div class="col-lg-3 col-sm-6">
-                    <a href="{{ route('department.index') }}">
+                    <a href="{{ route('personnel.index') }}">
                         <div class="card" style="background-color: rgb(164, 214, 246)">
                             <div class="stat-widget-two card-body">
                                 <div class="stat-content">
@@ -201,6 +202,51 @@
                                             href="{{ route('personnel.index') }}">{{ $personnelData }}</a></div>
                                     <div>
                                         <h4>PersonnelData</h4>
+                                    </div>
+                                </div>
+                                {{-- <div class="progress">
+                                    <div class="progress-bar progress-bar-danger w-65" role="progressbar"
+                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div> --}}
+                            </div>
+                        </div>
+                    </a>
+                    <!-- /# card -->
+                </div>
+
+                <div class="col-lg-3 col-sm-6">
+                    <a href="{{ route('bmi.index') }}">
+                        <div class="card" style="background-color: rgb(77, 233, 24)">
+                            <div class="stat-widget-two card-body">
+                                <div class="stat-content">
+                                    <div class="stat-text">BMI တိုင်းတာမှု</div>
+                                    <div class="stat-digit"><a
+                                            href="{{ route('bmi.index') }}">{{ $bmis }}</a></div>
+                                    <div>
+                                        <h4>BMI Datas</h4>
+                                    </div>
+                                </div>
+                                {{-- <div class="progress">
+                                    <div class="progress-bar progress-bar-danger w-65" role="progressbar"
+                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div> --}}
+                            </div>
+                        </div>
+                    </a>
+                    <!-- /# card -->
+                </div>
+                @endrole
+
+                <div class="col-lg-3 col-sm-6">
+                    <a href="{{ route('letters.index') }}">
+                        <div class="card" style="background-color: rgb(221, 231, 26)">
+                            <div class="stat-widget-two card-body">
+                                <div class="stat-content">
+                                    <div class="stat-text">ဝင်စာမှတ်ပုံတင်စာအုပ်</div>
+                                    <div class="stat-digit"><a
+                                            href="{{ route('letters.index') }}">{{ $letters }}</a></div>
+                                    <div>
+                                        <h4>ဝင်စာစုစုပေါင်း</h4>
                                     </div>
                                 </div>
                                 {{-- <div class="progress">

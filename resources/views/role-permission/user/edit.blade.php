@@ -14,6 +14,13 @@
                 </ul>
                 @endif
 
+                {{-- Controller မှ လွှတ်လိုက်သော Error Message များကို ပြသရန် --}}
+                @if (session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <div class="card">
                     <div class="card-header">
                         <h4>Edit User</h4>
@@ -29,15 +36,18 @@
                                 <input type="text" name="name" value="{{ $user->name }}" class="form-control" />
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
+                            
                             <div class="mb-3">
                                 <label for="">Email</label>
                                 <input type="text" name="email" readonly value="{{ $user->email }}" class="form-control" />
                             </div>
+
                             <div class="mb-3">
                                 <label for="">Password</label>
                                 <input type="text" name="password" class="form-control" />
                                 @error('password') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
+
                             <div class="mb-3">
                                 <label for="">Roles</label>
                                 <select name="roles[]" class="form-control" multiple>
@@ -53,6 +63,7 @@
                                 </select>
                                 @error('roles') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
+
                             <div class="mb-3">
                                 <button type="submit" class="btn btn-primary">Update</button>
                             </div>

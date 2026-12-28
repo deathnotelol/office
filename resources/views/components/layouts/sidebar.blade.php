@@ -4,6 +4,7 @@
   <div class="quixnav">
       <div class="quixnav-scroll">
           <ul class="metismenu" id="menu">
+            @role('super-admin|director|deputy-director|officer|staff')
               <li class="nav-label first text-white">Main Menu</li>
               <li><a class="has-arrow" href="{{ route('pages.dashboard') }}" aria-expanded="false"><i
                           class="icon icon-single-04"></i><span class="nav-text">Dashboard</span></a>
@@ -33,9 +34,17 @@
                             <li><a href="{{ route('inventory.index') }}">စက်ပစ္စည်းစာရင်း</a></li>
                         </ul>
                     </li>
+                    <li><a class="has-arrow" href="{{ route('bmi.index') }}" aria-expanded="false">BMI တိုင်းတာမှု</a>    
+                    </li>
+                @endrole
+
+                    @role('dispatch|super-admin')
+                    <li><a class="has-arrow" href="{{ route('letters.index') }}" aria-expanded="false">ဝင်စာမှတ်ပုံတင်စာအုပ်</a>    
+                    </li>
+                    @endrole
                   </ul>
               </li>
-
+              @role('super-admin')
               <li class="nav-label text-white">Users</li>
               <li><a class="has-arrow" href="javascript:void()" aria-expanded="false"><i
                           class="icon icon-layout-25"></i><span class="nav-text">Users Management</span></a>
@@ -53,6 +62,7 @@
                   </ul>
               </li>
               </li>
+              @endrole
           </ul>
       </div>
 

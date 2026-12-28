@@ -11,27 +11,41 @@ use Illuminate\Support\Facades\Auth;
 class CaseListController extends Controller
 {
 
+    // public function index()
+    // {
+    //     // Get the authenticated user
+    //     $user = Auth::user();
+
+    //     // Check if the user is a super-admin
+    //     if ($user->hasRole('super-admin')) {
+    //         // Superadmin sees all CaseList entries
+    //         $caseLists = CaseList::with('caseFile')->paginate(10);
+    //     } else {
+    //         // Non-super-admins can only see their own case lists
+    //         $caseLists = CaseList::with('caseFile')
+    //             ->where('user_id', $user->id) // Filter by the authenticated user's ID
+    //             ->paginate(10);
+    //     }
+
+    //     // Return the case lists to the view
+    //     return view('pages.caseList.index', compact('caseLists'));
+
+    // }
+
     public function index()
     {
-        // Get the authenticated user
         $user = Auth::user();
 
-        // Check if the user is a super-admin
-        if ($user->hasRole('super-admin')) {
-            // Superadmin sees all CaseList entries
-            $caseLists = CaseList::with('caseFile')->paginate(10);
-        } else {
-            // Non-super-admins can only see their own case lists
-            $caseLists = CaseList::with('caseFile')
-                ->where('user_id', $user->id) // Filter by the authenticated user's ID
-                ->paginate(10);
+        $query = CaseList::with('caseFile')->latest(); // created_at DESC (လိုရင် ->orderByDesc('id') သုံးနိုင်တယ်)
+
+        if (! $user->hasRole('super-admin')) {
+            $query->where('user_id', $user->id);
         }
 
-        // Return the case lists to the view
+        $caseLists = $query->paginate(10);
+
         return view('pages.caseList.index', compact('caseLists'));
-
     }
-
 
     public function create()
     {
@@ -119,13 +133,13 @@ class CaseListController extends Controller
 
         if ($request->has('relatedCaseFile')) {
             // Ensure relatedCaseFile is an array before encoding
-            $filePathsArray = is_array($request->relatedCaseFile) 
-                ? $request->relatedCaseFile 
+            $filePathsArray = is_array($request->relatedCaseFile)
+                ? $request->relatedCaseFile
                 : explode(',', $request->relatedCaseFile);
-        
+
             // Trim whitespace around each file path (optional but recommended)
             $filePathsArray = array_map('trim', $filePathsArray);
-        
+
             // Store as JSON array in the database (only encode once)
             $validatedData['relatedCaseFile'] = json_encode($filePathsArray, JSON_UNESCAPED_SLASHES);
         }
@@ -308,21 +322,21 @@ class CaseListController extends Controller
         // Process realtedCasefile
         if ($request->has('relatedCaseFile')) {
             // Ensure relatedCaseFile is an array before encoding
-            $filePathsArray = is_array($request->relatedCaseFile) 
-                ? $request->relatedCaseFile 
+            $filePathsArray = is_array($request->relatedCaseFile)
+                ? $request->relatedCaseFile
                 : explode(',', $request->relatedCaseFile);
-        
+
             // Trim whitespace around each file path (optional but recommended)
             $filePathsArray = array_map('trim', $filePathsArray);
-        
+
             // Remove empty values (in case of extra commas)
             $filePathsArray = array_filter($filePathsArray);
-        
+
             // Store as JSON array in the database (only encode once)
             $validatedData['relatedCaseFile'] = json_encode(array_values($filePathsArray), JSON_UNESCAPED_SLASHES);
         }
 
-        
+
 
         // Update the existing case list record
         $caseList->update([
@@ -394,10 +408,3 @@ class CaseListController extends Controller
             ->with('success', 'Case list deleted successfully!');
     }
 }
-
-
-
-
-
-
-
