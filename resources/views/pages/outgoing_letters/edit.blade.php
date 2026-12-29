@@ -1,0 +1,361 @@
+@include('components.layouts.header')
+@include('components.layouts.sidebar')
+
+<div class="content-body">
+    <div class="container-fluid">
+        <!-- Page Title -->
+        <div class="row page-titles mx-0">
+            <div class="col-sm-12 p-md-0">
+                <div class="welcome-text">
+                    <h2>ထွက်စာမှတ်တမ်း ပြင်ဆင်ခြင်း</h2>
+                </div>
+            </div>
+        </div>
+
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        @php
+            $receiverType = old('receiver_type', $letter->receiver_type);
+
+            if (old('receiver_ministry') !== null && $receiverType === 'ဝန်ကြီးဌာန') {
+                $selectedReceivers = (array) old('receiver_ministry');
+            } elseif (old('receiver_internal_dept') !== null && $receiverType === 'ဌာနတွင်း') {
+                $selectedReceivers = (array) old('receiver_internal_dept');
+            } elseif (old('receiver_other') !== null && $receiverType === 'အခြား') {
+                $selectedReceivers = preg_split('/[\r\n,]+/', (string) old('receiver_other')) ?: [];
+            } else {
+                $rawReceivers = $letter->receiver_department;
+                if (is_array($rawReceivers)) {
+                    $selectedReceivers = $rawReceivers;
+                } elseif (is_string($rawReceivers) && $rawReceivers !== '') {
+                    $decoded = json_decode($rawReceivers, true);
+                    $selectedReceivers = is_array($decoded) ? $decoded : [$rawReceivers];
+                } else {
+                    $selectedReceivers = [];
+                }
+            }
+            $selectedReceivers = array_values(array_filter(array_map('trim', $selectedReceivers)));
+
+            $ministries = [
+                'နိုင်ငံတော်သမ္မတရုံး',
+                'ပြည်ထောင်စုအစိုးရအဖွဲ့ရုံး',
+                'ပြည်ထောင်စုလွှတ်တော်ရုံး',
+                'ပြည်သူ့လွှတ်တော်ရုံး',
+                'အမျိုးသားလွှတ်တော်ရုံး',
+                'ပြည်ထောင်စုတရားလွှတ်တော်ချုပ်ရုံး',
+                'နိုင်ငံတော်ဖွဲ့စည်းပုံအခြေခံဥပဒေဆိုင်ရာခုံရုံး',
+                'ပြည်ထောင်စုရွေးကောက်ပွဲကော်မရှင်ရုံး',
+                'ပို့ဆောင်ရေးဝန်ကြီးဌာန',
+                'ဒီဂျစ်တယ်ဖွံ့ဖြိုးတိုးတက်ရေးနှင့်ဆက်သွယ်ရေးဝန်ကြီးဌာန',
+                'ကာကွယ်ရေးဝန်ကြီးဌာန',
+                'ပြည်ထဲရေးဝန်ကြီးဌာန',
+                'နိုင်ငံခြားရေးဝန်ကြီးဌာန',
+                'အမျိုးသားစီမံကိန်း၊ ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေးဝန်ကြီးဌာန',
+                'ဘဏ္ဍာရေးနှင့်အခွန်ဝန်ကြီးဌာန',
+                'နယ်စပ်ရေးရာဝန်ကြီးဌာန',
+                'တိုင်းရင်းသားလူမျိုးများရေးရာဝန်ကြီးဌာန',
+                'ဥပဒေရေးရာဝန်ကြီးဌာန',
+                'ပညာရေးဝန်ကြီးဌာန',
+                'သိပ္ပံနှင့်နည်းပညာဝန်ကြီးဌာန',
+                'ကျန်းမာရေးဝန်ကြီးဌာန',
+                'အမျိုးသမီးရေးရာဝန်ကြီးဌာန',
+                'ပြန်ကြားရေးဝန်ကြီးဌာန',
+                'သာသနာရေးဝန်ကြီးဌာန',
+                'ယဉ်ကျေးမှု၊ ဟိုတယ်နှင့် ခရီးသွားလာရေးဝန်ကြီးဌာန',
+                'စိုက်ပျိုးရေး၊မွေးမြူရေးနှင့်ဆည်မြောင်းဝန်ကြီးဌာန',
+                'သမဝါယမနှင့်ကျေးလက်ဖွံ့ဖြိုးရေးဝန်ကြီးဌာန',
+                'သယံဇာတနှင့်သဘာဝပတ်ဝန်းကျင်ထိန်းသိမ်းရေးဝန်ကြီးဌာန',
+                'လျှပ်စစ်နှင့်စွမ်းအင်ဝန်ကြီးဌာန',
+                'စက်မှုနှင့်အသေးစား၊ အငယ်စား၊ အလတ်စားနှင့် စီးပွားရေးလုပ်ငန်းများ ဖွံ့ဖြိုးတိုးတက်ရေးဝန်ကြီးဌာန',
+                'လူဝင်မှုကြီးကြပ်ရေးနှင့်ပြည်သူ့အင်အားဝန်ကြီးဌာန',
+                'အလုပ်သမားဝန်ကြီးဌာန',
+                'စီးပွားရေးနှင့်ကူးသန်းရောင်းဝယ်ရေးဝန်ကြီးဌာန',
+                'အားကစားရေးရာဝန်ကြီးဌာန',
+                'လူငယ်ရေးရာဝန်ကြီးဌာန',
+                'ဆောက်လုပ်ရေးဝန်ကြီးဌာန',
+                'လူမှုဝန်ထမ်း၊ကယ်ဆယ်ရေးနှင့်ပြန်လည်နေရာချထားရေးဝန်ကြီးဌာန',
+                'ပြည်ထောင်စုစာရင်းစစ်ချုပ်ရုံး',
+                'ပြည်ထောင်စုရာထူးဝန်အဖွဲ့',
+                'နေပြည်တော်ကောင်စီ',
+                'ကချင်ပြည်နယ်အစိုးရအဖွဲ့',
+                'ကယားပြည်နယ်အစိုးရအဖွဲ့',
+                'ကရင်ပြည်နယ်အစိုးရအဖွဲ့',
+                'ချင်းပြည်နယ်အစိုးရအဖွဲ့',
+                'စစ်ကိုင်းတိုင်းဒေသကြီးအစိုးရအဖွဲ့',
+                'တနင်္သာရီတိုင်းဒေသကြီးအစိုးရအဖွဲ့',
+                'ပဲခူးတိုင်းဒေသကြီးအစိုးရအဖွဲ့',
+                'မကွေးတိုင်းဒေသကြီးအစိုးရအဖွဲ့',
+                'မန္တလေးတိုင်းဒေသကြီးအစိုးရအဖွဲ့',
+                'မွန်ပြည်နယ်အစိုးရအဖွဲ့',
+                'ရခိုင်ပြည်နယ်အစိုးရအဖွဲ့',
+                'ရန်ကုန်တိုင်းဒေသကြီးအစိုးရအဖွဲ့',
+                'ရှမ်းပြည်နယ်အစိုးရအဖွဲ့',
+                'ဧရာဝတီတိုင်းဒေသကြီးအစိုးရအဖွဲ့',
+                'မြန်မာနိုင်ငံတော်ဗဟိုဘဏ်',
+                'အဂတိလိုက်စားမှုတိုက်ဖျက်ရေးကော်မရှင်',
+                'မြန်မာနိုင်ငံအမျိုးသားလူ့အခွင့်အရေးကော်မရှင်',
+                'နေပြည်တော်စည်ပင်သာယာရေးကော်မတီ',
+                'ရန်ကုန်မြို့တော်စည်ပင်သာယာရေးကော်မတီ',
+                'မန္တလေးမြို့တော်စည်ပင်သာယာရေးကော်မတီ',
+            ];
+
+            $internalDepts = [
+                'မြန်မာနိုင်ငံရဲတပ်ဖွဲ့',
+                'အထွေထွေအုပ်ချုပ်ရေးဦးစီးဌာန',
+                'အထူးစုံစမ်းစစ်ဆေးရေးဦးစီးဌာန',
+                'အကျဉ်းဦးစီးဌာန',
+                'မီးသတ်ဦးစီးဌာန',
+            ];
+
+            $securityLevels = ['ရိုးရိုး', 'ကန့်သတ်', 'အတွင်းရေး', 'လျှို့ဝှက်', 'ထိပ်တန်းလျှို့ဝှက်'];
+            $priorityLevels = ['ရိုးရိုး', 'အရေးကြီး', 'အမြန်', 'ချက်ချင်း'];
+            $sendingMethods = ['လက်ပေးချော', 'EDMS Mail ဖြင့်', 'EDMS Workflow ဖြင့်'];
+        @endphp
+
+        <form action="{{ route('outgoing-letters.update', $letter->id) }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+            <div class="row">
+                <!-- ဘယ်ဘက်ခြမ်း -->
+                <div class="col-xl-7 col-xxl-7">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="text-danger">* are required fields.</p>
+
+                            <div class="form-group mb-3">
+                                <label>ထွက်စာမှတ်ပုံတင်အမှတ် <span class="text-danger">*</span></label>
+                                <input type="text" name="registration_no" class="form-control" required
+                                    value="{{ old('registration_no', $letter->registration_no) }}">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group mb-3">
+                                    <label>ပေးပို့သည့်ရက်စွဲ <span class="text-danger">*</span></label>
+                                    <input type="date" name="sent_date" class="form-control" required
+                                        value="{{ old('sent_date', $letter->sent_date) }}">
+                                </div>
+                                <div class="col-md-6 form-group mb-3">
+                                    <label>အချိန် <span class="text-danger">*</span></label>
+                                    <input type="time" name="sent_time" class="form-control" required
+                                        value="{{ old('sent_time', \Carbon\Carbon::parse($letter->sent_time)->format('H:i')) }}">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group mb-3">
+                                    <label>စာမှတ် <span class="text-danger">*</span></label>
+                                    <input type="text" name="letter_no" class="form-control" required
+                                        value="{{ old('letter_no', $letter->letter_no) }}">
+                                </div>
+                                <div class="col-md-6 form-group mb-3">
+                                    <label>စာရက်စွဲ <span class="text-danger">*</span></label>
+                                    <input type="date" name="letter_date" class="form-control" required
+                                        value="{{ old('letter_date', $letter->letter_date) }}">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group mb-3">
+                                    <label>လုံခြုံမှုအဆင့်အတန်း <span class="text-danger">*</span></label>
+                                    <select name="security_level" class="form-control" required>
+                                        @foreach ($securityLevels as $level)
+                                            <option value="{{ $level }}"
+                                                {{ old('security_level', $letter->security_level) === $level ? 'selected' : '' }}>
+                                                {{ $level }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-6 form-group mb-3">
+                                    <label>ဦးစားပေးအဆင့်အတန်း <span class="text-danger">*</span></label>
+                                    <select name="priority_level" class="form-control" required>
+                                        @foreach ($priorityLevels as $priority)
+                                            <option value="{{ $priority }}"
+                                                {{ old('priority_level', $letter->priority_level) === $priority ? 'selected' : '' }}>
+                                                {{ $priority }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label>အကြောင်းအရာ <span class="text-danger">*</span></label>
+                                <textarea name="subject" class="form-control" rows="4" required>{{ old('subject', $letter->subject) }}</textarea>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label>မှတ်ချက် (Optional)</label>
+                                <textarea name="remarks" class="form-control" rows="2">{{ old('remarks', $letter->remarks) }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ညာဘက်ခြမ်း -->
+                <div class="col-xl-5 col-xxl-5">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="form-group mb-3">
+                                <label>File (အသစ်လဲလိုမှသာ ရွေးပါ)</label>
+                                <input type="file" name="letter_file" class="form-control">
+                                @if ($letter->file_path)
+                                    <div class="mt-2">
+                                        <small class="text-muted">လက်ရှိဖိုင် - </small>
+                                        <a href="{{ url('public/storage/' . $letter->file_path) }}" target="_blank">
+                                            {{ basename($letter->file_path) }}
+                                        </a>
+                                    </div>
+                                @endif
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label>Password (Optional)</label>
+                                <input type="password" name="file_password" class="form-control"
+                                    value="{{ old('file_password', $letter->file_password) }}"
+                                    placeholder="Password">
+                            </div>
+
+                            <!-- စာထုတ်ပေးသည့်ဌာန -->
+                            <div class="form-group mb-3">
+                                <label>စာထုတ်ပေးသည့်ဌာန <span class="text-danger">*</span></label>
+                                <select name="from_dept_id" class="form-control" required>
+                                    <option value="">ဌာနကို ရွေးချယ်ပါ</option>
+                                    @foreach ($departments as $dept)
+                                        <option value="{{ $dept->id }}"
+                                            {{ old('from_dept_id', $letter->from_dept_id) == $dept->id ? 'selected' : '' }}>
+                                            {{ $dept->deptName }} ({{ $dept->deptShortName }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- လက်ခံမည့်သူ Tabs (Multiple) -->
+                            <div class="form-group mb-3">
+                                <label>လက်ခံမည့်သူ / ပေးပို့မည့်ဌာန <span class="text-danger">*</span></label>
+                                <ul class="nav nav-pills mb-3" id="receiverTab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link {{ $receiverType === 'ဝန်ကြီးဌာန' ? 'active' : '' }}"
+                                            id="ministry-tab" data-bs-toggle="pill" data-bs-target="#ministry-content"
+                                            type="button" role="tab">ဝန်ကြီးဌာန</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link {{ $receiverType === 'ဌာနတွင်း' ? 'active' : '' }}"
+                                            id="internal-tab" data-bs-toggle="pill" data-bs-target="#internal-content"
+                                            type="button" role="tab">ဌာနတွင်း</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link {{ !in_array($receiverType, ['ဝန်ကြီးဌာန', 'ဌာနတွင်း']) ? 'active' : '' }}"
+                                            id="other-tab" data-bs-toggle="pill" data-bs-target="#other-content"
+                                            type="button" role="tab">အခြား</button>
+                                    </li>
+                                </ul>
+
+                                <input type="hidden" name="receiver_type" id="receiver_type" value="{{ $receiverType }}">
+
+                                <div class="tab-content" id="receiverTabContent">
+                                    <!-- ဝန်ကြီးဌာန Content -->
+                                    <div class="tab-pane fade {{ $receiverType === 'ဝန်ကြီးဌာန' ? 'show active' : '' }}"
+                                        id="ministry-content" role="tabpanel">
+                                        <div class="form-group">
+                                            <label>ဝန်ကြီးဌာန (Multiple ရွေးနိုင်သည်) <span class="text-danger">*</span></label>
+                                            <select id="receiver_ministry" name="receiver_ministry[]" class="form-control select2" multiple>
+                                                @foreach ($ministries as $ministry)
+                                                    <option value="{{ $ministry }}"
+                                                        {{ $receiverType === 'ဝန်ကြီးဌာန' && in_array($ministry, $selectedReceivers) ? 'selected' : '' }}>
+                                                        {{ $ministry }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- ဌာနတွင်း Content -->
+                                    <div class="tab-pane fade {{ $receiverType === 'ဌာနတွင်း' ? 'show active' : '' }}"
+                                        id="internal-content" role="tabpanel">
+                                        <div class="form-group">
+                                            <label>ဌာနတွင်း (Multiple ရွေးနိုင်သည်) <span class="text-danger">*</span></label>
+                                            <select id="receiver_internal_dept" name="receiver_internal_dept[]" class="form-control select2" multiple>
+                                                @foreach ($internalDepts as $deptName)
+                                                    <option value="{{ $deptName }}"
+                                                        {{ $receiverType === 'ဌာနတွင်း' && in_array($deptName, $selectedReceivers) ? 'selected' : '' }}>
+                                                        {{ $deptName }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- အခြား Content -->
+                                    <div class="tab-pane fade {{ !in_array($receiverType, ['ဝန်ကြီးဌာန', 'ဌာနတွင်း']) ? 'show active' : '' }}"
+                                        id="other-content" role="tabpanel">
+                                        <div class="form-group">
+                                            <label>အခြား (တစ်ခုထက်ပိုပါက comma သို့မဟုတ် line ခွဲရေးပါ) <span class="text-danger">*</span></label>
+                                            <textarea id="receiver_other" name="receiver_other" class="form-control" rows="3"
+                                                placeholder="လက်ခံမည့်သူအမည်/ဌာန ရိုက်ထည့်ရန်">{{ !in_array($receiverType, ['ဝန်ကြီးဌာန', 'ဌာနတွင်း']) ? implode(', ', $selectedReceivers) : '' }}</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label>ပေးပို့သည့်နည်းလမ်း <span class="text-danger">*</span></label>
+                                <select name="sending_method" class="form-control" required>
+                                    <option value="">ရွေးချယ်ပါ</option>
+                                    @foreach ($sendingMethods as $method)
+                                        <option value="{{ $method }}"
+                                            {{ old('sending_method', $letter->sending_method) === $method ? 'selected' : '' }}>
+                                            {{ $method }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <a href="{{ route('outgoing-letters.index') }}" class="btn btn-light px-4">Cancel</a>
+                                <button type="submit" class="btn btn-primary px-4">ပြင်ဆင်မှု သိမ်းမည်</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(document).ready(function() {
+        if ($.fn.select2) {
+            $('.select2').select2({
+                width: '100%'
+            });
+        }
+
+        $('#ministry-tab').on('click', function() {
+            $('#receiver_type').val('ဝန်ကြီးဌာန');
+            $('#receiver_internal_dept').val(null).trigger('change');
+            $('#receiver_other').val('');
+        });
+        $('#internal-tab').on('click', function() {
+            $('#receiver_type').val('ဌာနတွင်း');
+            $('#receiver_ministry').val(null).trigger('change');
+            $('#receiver_other').val('');
+        });
+        $('#other-tab').on('click', function() {
+            $('#receiver_type').val('အခြား');
+            $('#receiver_ministry').val(null).trigger('change');
+            $('#receiver_internal_dept').val(null).trigger('change');
+        });
+    });
+</script>
+
+@include('components.layouts.footer')

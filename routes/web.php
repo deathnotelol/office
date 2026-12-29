@@ -20,6 +20,7 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\OutgoingLetterController;
 
 
 // Protected routes (Require authentication)
@@ -224,6 +225,10 @@ Route::group(['middleware' => ['role:super-admin|dispatch']], function () {
     Route::resource('letters', IncomingLetterController::class);
 
 });
+
+//ထွက်စာမှတ်ပုံတင်စာအုပ်
+
+Route::resource('outgoing-letters', OutgoingLetterController::class);
 
 
 //Search

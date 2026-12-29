@@ -73,7 +73,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong> {{ $caseList->inLetterDate }} </strong>
+                            <strong> {{ formatDateToMyanmarNumbers ($caseList->inLetterDate) }} </strong>
                         </p>
                     </div>
                 </div>
@@ -133,7 +133,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong> {{ $caseList->inLetterToDps }} </strong>
+                            <strong> {{ formatDateToMyanmarNumbers ($caseList->inLetterToDps) }} </strong>
                         </p>
                     </div>
                 </div>
@@ -151,7 +151,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong> {{ $caseList->inLetterReturnDate }} </strong>
+                            <strong> {{ formatDateToMyanmarNumbers ($caseList->inLetterReturnDate) }} </strong>
                         </p>
                     </div>
                 </div>
@@ -218,7 +218,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong> {{ $caseList->outLetterDate }} </strong>
+                            <strong> {{ formatDateToMyanmarNumbers($caseList->outLetterDate) }} </strong>
                         </p>
                     </div>
                 </div>
@@ -274,7 +274,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong> {{ $caseList->deadlineDate }} </strong>
+                            <strong> {{ formatDateToMyanmarNumbers ($caseList->deadlineDate) }} </strong>
                         </p>
                     </div>
                 </div>
@@ -309,7 +309,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong>{{ $caseList->fromMPFReturnDate }}</strong>
+                            <strong>{{ formatDateToMyanmarNumbers ($caseList->fromMPFReturnDate) }}</strong>
                         </p>
                     </div>
                 </div>
@@ -345,7 +345,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong>{{ $caseList->fromGADReturnDate }}</strong>
+                            <strong>{{ formatDateToMyanmarNumbers($caseList->fromGADReturnDate) }}</strong>
                         </p>
                     </div>
                 </div>
@@ -381,7 +381,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong>{{ $caseList->fromBSIReturnDate }}</strong>
+                            <strong>{{ formatDateToMyanmarNumbers($caseList->fromBSIReturnDate) }}</strong>
                         </p>
                     </div>
                 </div>
@@ -417,7 +417,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong>{{ $caseList->fromPDReturnDate }}</strong>
+                            <strong>{{ formatDateToMyanmarNumbers($caseList->fromPDReturnDate)}}</strong>
                         </p>
                     </div>
                 </div>
@@ -453,7 +453,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong>{{ $caseList->fromFSDReturnDate }}</strong>
+                            <strong>{{ formatDateToMyanmarNumbers($caseList->fromFSDReturnDate) }}</strong>
                         </p>
                     </div>
                 </div>
@@ -505,7 +505,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong> {{ $caseList->processToDps }} </strong>
+                            <strong> {{ formatDateToMyanmarNumbers($caseList->processToDps) }} </strong>
                         </p>
                     </div>
                 </div>
@@ -529,7 +529,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong> {{ $caseList->processReturnDate }} </strong>
+                            <strong> {{ formatDateToMyanmarNumbers($caseList->processReturnDate) }} </strong>
                         </p>
                     </div>
                 </div>
@@ -595,7 +595,7 @@
                     </div>
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
-                            <strong> {{ $caseList->toRelevantDeptOutLetterDate }} </strong>
+                            <strong> {{ formatDateToMyanmarNumbers($caseList->toRelevantDeptOutLetterDate) }} </strong>
                         </p>
                     </div>
                 </div>
@@ -656,7 +656,7 @@
                     <div class="col-7">
                         <p style="font-size: 1.2rem">
                             <strong> <span class="bg-primary p-2 text-white">
-                                    {{ $caseList->caseCompletedDate }}</span></strong>
+                                    {{ formatDateToMyanmarNumbers($caseList->caseCompletedDate)}}</span></strong>
                         </p>
                     </div>
                 </div>

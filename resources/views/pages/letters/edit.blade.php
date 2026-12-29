@@ -94,10 +94,10 @@
                                         <option value="အရေးကြီး"
                                             {{ $letter->priority_level == 'အရေးကြီး' ? 'selected' : '' }}>အရေးကြီး
                                         </option>
-                                     <option value="အမြန်"
+                                        <option value="အမြန်"
                                             {{ $letter->priority_level == 'အမြန်' ? 'selected' : '' }}>အမြန်
                                         </option>
-                                    <option value="အရေးကြီး"
+                                        <option value="အရေးကြီး"
                                             {{ $letter->priority_level == 'အရေးကြီး' ? 'selected' : '' }}>အရေးကြီး
                                         </option>
                                     </select>
@@ -145,8 +145,9 @@
                                     <li class="nav-item" role="presentation">
                                         <button
                                             class="nav-link {{ $letter->sender_type == 'ဌာနတွင်း' ? 'active' : '' }}"
-                                            id="internal-tab" data-bs-toggle="pill" data-bs-target="#internal-content"
-                                            type="button" role="tab">ဌာနတွင်း</button>
+                                            id="internal-tab" data-bs-toggle="pill"
+                                            data-bs-target="#internal-content" type="button"
+                                            role="tab">ဌာနတွင်း</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link {{ $letter->sender_type == 'အခြား' ? 'active' : '' }}"
@@ -292,6 +293,9 @@
                                     <option value="EDMS Mail ဖြင့်"
                                         {{ old('sending_method', $letter->sending_method) == 'EDMS Mail ဖြင့်' ? 'selected' : '' }}>
                                         EDMS Mail ဖြင့်</option>
+                                        <option value="EDMS Workflow ဖြင့်"
+                                        {{ old('sending_method', $letter->sending_method) == 'EDMS Workflow ဖြင့်' ? 'selected' : '' }}>
+                                        EDMS Workflow ဖြင့်</option>
                                 </select>
                             </div>
 

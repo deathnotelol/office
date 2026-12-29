@@ -41,6 +41,8 @@
                     @role('dispatch|super-admin')
                     <li><a class="has-arrow" href="{{ route('letters.index') }}" aria-expanded="false">ဝင်စာမှတ်ပုံတင်စာအုပ်</a>    
                     </li>
+                     <li><a class="has-arrow" href="{{ route('outgoing-letters.index') }}" aria-expanded="false">ထွက်စာမှတ်ပုံတင်စာအုပ်</a>    
+                    </li>
                     @endrole
                   </ul>
               </li>

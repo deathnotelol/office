@@ -304,6 +304,7 @@
                                     <option value="">ရွေးချယ်ပါ</option>
                                         <option value="လက်ပေးချော">လက်ပေးချော</option>
                                         <option value="EDMS Mail ဖြင့်">EDMS Mail ဖြင့်</option>
+                                        <option value="EDMS Workflow ဖြင့်">EDMS Workflow ဖြင့်</option>
                                 </select>
                             </div>
 
